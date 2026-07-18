@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import type { Route } from 'next';
 import { branding } from '@/config/branding';
 
-const links = [
+const links: Array<{ href: Route; label: string }> = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
