@@ -1,0 +1,14 @@
+.venv/
+backend/.vendor/
+backend/.pytest_cache/
+backend/valp.db
+valp.db
+.pytest_cache/
+__pycache__/
+*.py[cod]
+node_modules/
+.next/
+dist/
+build/
+.env
+.env.local
