@@ -1,0 +1,147 @@
+{
+  "info": {
+    "name": "VALP SYSTEMS Local API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "Public Home",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/home"
+      }
+    },
+    {
+      "name": "Public Services",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/services"
+      }
+    },
+    {
+      "name": "Submit Contact",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"company\": \"ABC Ltd\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"9999999999\",\n  \"subject\": \"Consultation\",\n  \"message\": \"Need DevOps and cloud consultation for our platform.\"\n}"
+        },
+        "url": "{{base_url}}/api/v1/contact"
+      }
+    },
+    {
+      "name": "Admin Dashboard",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/admin/dashboard"
+      }
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Admin User\",\n  \"email\": \"admin@valpsystems.com\",\n  \"password\": \"StrongPass123\",\n  \"role\": \"admin\"\n}"
+        },
+        "url": "{{base_url}}/api/v1/auth/register"
+      }
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "pm.environment.set(\"access_token\", body.access_token);",
+              "pm.environment.set(\"refresh_token\", body.refresh_token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@valpsystems.com\",\n  \"password\": \"StrongPass123\",\n  \"remember_me\": true\n}"
+        },
+        "url": "{{base_url}}/api/v1/auth/login"
+      }
+    },
+    {
+      "name": "Refresh Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}"
+        },
+        "url": "{{base_url}}/api/v1/auth/refresh"
+      }
+    },
+    {
+      "name": "Create Blog",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Cloud Landing Zone Basics\",\n  \"slug\": \"cloud-landing-zone-basics\",\n  \"summary\": \"A short introduction to cloud landing zones.\",\n  \"content\": \"A landing zone gives cloud teams a secure, repeatable foundation for workloads.\",\n  \"author\": \"VALP SYSTEMS\",\n  \"published\": true\n}"
+        },
+        "url": "{{base_url}}/api/v1/blogs"
+      }
+    },
+    {
+      "name": "List Blogs",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/blogs"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ]
+}

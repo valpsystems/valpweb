@@ -14,7 +14,7 @@ The website is designed with a modular architecture so that it can evolve from a
 
 # Project Goals
 
-- Build a professional company website.
+- Build a professional company website or a platform.
 - Create a responsive and modern user interface.
 - Implement a scalable backend architecture.
 - Follow secure software development practices.
